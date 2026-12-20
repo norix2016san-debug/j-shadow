@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本語シャドーイング課題</title>
+
+  <!-- ▼▼▼ 先生方の設定箇所（ここだけ書き換えてください） ▼▼▼ -->
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz31rWSB0SnUmUXfOFJy7qKviIo9VPa4VpsFRlInSew416710GJW2wnThz09mjiR_2h9w/exec";
+  </script>
+  <!-- ▲▲▲ 設定箇所はここまで ▲▲▲ -->
+
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #d8dee6;
+      --primary: #25588a;
+      --primary-hover: #1c446b;
+      --primary-soft: #ebf3fa;
+      --success: #1f7a4d;
+      --success-bg: #e8f5ee;
+      --danger: #c63636;
+      --danger-bg: #fdecec;
+      --warning: #9a5f06;
+      --warning-bg: #fef6e4;
+      --shadow: 0 6px 24px rgba(17, 24, 39, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .site-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .site-subtitle {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Notice / status boxes */
+    .notice {
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .notice-info {
+      background: var(--primary-soft);
+      border-color: #c5dcf1;
+      color: #1c446b;
+    }
+
+    .notice-warning {
+      background: var(--warning-bg);
+      border-color: #f3d69b;
+      color: var(--warning);
+    }
+
+    .notice-danger {
+      background: var(--danger-bg);
+      border-color: #f3bebe;
+      color: var(--danger);
+    }
+
+    .notice-success {
+      background: var(--success-bg);
+      border-color: #b7dfc8;
+      color: var(--success);
+    }
+
+    .notice ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .notice li {
+      margin: 2px 0;
+    }
+
+    /* Preload pill */
+    .conn-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #eef1f5;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .conn-status.ready {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .conn-status.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot.pulse {
+      animation: pulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 88, 138, 0.14);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s, opacity 0.15s;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-record {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-record:hover:not(:disabled) {
+      background: #a82b2b;
+    }
+
+    .btn-stop {
+      background: #374151;
+      color: #ffffff;
+    }
+
+    .btn-stop:hover:not(:disabled) {
+      background: #1f2937;
+    }
+
+    .btn-secondary {
+      background: #eef1f5;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e1e6ec;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #17603c;
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-row .btn {
+      flex: 1 1 180px;
+    }
+
+    /* Task top bar & progress */
+    .task-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge-id {
+      background: #eef1f5;
+      color: var(--text);
+    }
+
+    .badge-type {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .badge-mic {
+      background: #0d7490;
+      color: #ffffff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e5e9ef;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .task-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .task-instruction {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Recording state bar */
+    .state-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 10px;
+      background: #f0f3f7;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .state-banner.recording {
+      background: var(--danger-bg);
+      border-color: #f3bebe;
+      color: var(--danger);
+    }
+
+    .state-banner.done {
+      background: var(--success-bg);
+      border-color: #b7dfc8;
+      color: var(--success);
+    }
+
+    .state-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.95rem;
+    }
+
+    /* Content panels */
+    .panel {
+      background: #f9fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 15px;
+    }
+
+    .panel-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .script-text {
+      font-size: 1.25rem;
+      line-height: 1.95;
+      letter-spacing: 0.02em;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .script-hidden-box {
+      text-align: center;
+      padding: 22px 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      background: #f1f4f8;
+      border: 1.5px dashed #cbd4df;
+      border-radius: 10px;
+    }
+
+    .transcript-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      min-height: 2.2em;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .interim-text {
+      color: #8c95a3;
+    }
+
+    .word-token {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 2px 2px 2px 0;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .word-match {
+      background: #e1f4ea;
+      color: #166534;
+    }
+
+    .word-miss {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .word-ext-kanji {
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 2px dotted #d97706;
+    }
+
+    .legend {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .coverage-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #c5dcf1;
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .coverage-label {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .coverage-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .coverage-detail {
+      font-size: 0.85rem;
+      color: var(--muted);
+      width: 100%;
+    }
+
+    .audio-playback-wrap audio {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .hint-small {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Saving status placed RIGHT ABOVE the submit button */
+    .saving-status {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-top: 14px;
+      margin-bottom: 8px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .saving-status.saving {
+      background: var(--primary-soft);
+      border-color: #c5dcf1;
+      color: var(--primary);
+    }
+
+    .saving-status.saved {
+      background: var(--success-bg);
+      border-color: #b7dfc8;
+      color: var(--success);
+    }
+
+    .saving-status.error {
+      background: var(--danger-bg);
+      border-color: #f3bebe;
+      color: var(--danger);
+    }
+
+    /* Summary table on done screen */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.92rem;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    .summary-table th {
+      background: #f4f6f9;
+      font-weight: 700;
+    }
+
+    .summary-table td.num,
+    .summary-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .card {
+        padding: 20px 16px;
+      }
+      .script-text {
+        font-size: 1.12rem;
+      }
+      .coverage-value {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1 id="site-title" class="site-title">日本語シャドーイング課題</h1>
+      <p id="site-subtitle" class="site-subtitle">ブラウザ録音・音声認識率表示・自動提出システム</p>
+    </header>
+
+    <!-- ① ログイン画面 -->
+    <section id="screen-login" class="card">
+      <div id="conn-status" class="conn-status">
+        <span class="dot"></span>
+        <span id="conn-status-text">課題設定を読み込んでいます…</span>
+      </div>
+
+      <div id="browser-warning" class="notice notice-warning hidden">
+        お使いのブラウザは音声認識機能に非対応の可能性があります。<strong>パソコンの Google Chrome</strong> で開くことをおすすめします。
+      </div>
+
+      <div id="config-warning" class="notice notice-danger hidden"></div>
+
+      <div class="notice notice-info">
+        <strong>はじめる前の確認</strong>
+        <ul>
+          <li>ハウリングや音質劣化を防ぐため、必ず<strong>イヤホン（マイク付き推奨）</strong>を着用してください。</li>
+          <li>録音時にブラウザから「マイクの使用許可」を求められたら、<strong>「許可」</strong>を選んでください。</li>
+          <li id="resume-notice-item">途中でブラウザを閉じても、確定（提出）済みのタスクは保存されています（設定により未提出のタスクから再開できます）。</li>
+        </ul>
+      </div>
+
+      <div class="form-group">
+        <label for="student-id-input">学生コード（半角英数字）</label>
+        <input type="text" id="student-id-input" placeholder="例：26A001" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </div>
+
+      <div id="login-error" class="notice notice-danger hidden" role="alert"></div>
+
+      <button id="login-btn" type="button" class="btn btn-primary btn-block">
+        認証して課題を開始する
+      </button>
+    </section>
+
+    <!-- ② 課題実施画面 -->
+    <section id="screen-task" class="card hidden">
+      <div class="task-topbar">
+        <div>
+          <span class="badge badge-id" id="student-badge">学生コード</span>
+          <span id="progress-text" style="margin-left: 8px; font-weight: 700;">タスク 1 / 1</span>
+        </div>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">ログアウト</button>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div id="skipped-notice" class="notice notice-info hidden"></div>
+
+      <div class="task-heading">
+        <h2 id="task-title" class="task-title">課題名</h2>
+        <span id="task-type-badge" class="badge badge-type">Shadowing</span>
+      </div>
+      <p id="task-instruction" class="task-instruction"></p>
+
+      <div id="state-banner" class="state-banner" aria-live="polite">
+        <div class="state-banner-left">
+          <span id="state-dot" class="dot hidden"></span>
+          <span id="state-text">準備ができました。「録音を開始する」を押してください。</span>
+        </div>
+        <span id="recording-timer" class="timer">00:00</span>
+      </div>
+
+      <!-- 原稿エリア -->
+      <div class="panel">
+        <div class="panel-label">
+          <span id="script-panel-title">課題原稿</span>
+          <span id="retry-rule-pill" class="badge badge-id"></span>
+        </div>
+        <div id="script-hidden-box" class="script-hidden-box hidden">
+          シャドーイング中は原稿を表示しません。<br>
+          モデル音声を聞きながら、少し遅れて声に出して復唱してください。
+        </div>
+        <div id="script-text" class="script-text"></div>
+      </div>
+
+      <!-- エラー表示 -->
+      <div id="task-error" class="notice notice-danger hidden" role="alert"></div>
+
+      <!-- 音声認識・ライブ表示 / 判定エリア -->
+      <div id="recognition-panel" class="panel hidden">
+        <div class="panel-label">
+          <span id="recognition-panel-title">音声認識の結果（リアルタイム）</span>
+          <span id="kanji-rule-badge"></span>
+        </div>
+        <div id="live-transcript" class="transcript-text"></div>
+        <div id="token-diff-view" class="hidden"></div>
+        <div id="diff-legend" class="legend hidden">
+          <span><span class="word-token word-match" style="font-size:0.75rem;padding:0 5px;">緑</span> 一致した語</span>
+          <span><span class="word-token word-miss" style="font-size:0.75rem;padding:0 5px;">灰</span> 不一致・未認識</span>
+          <span id="legend-ext-kanji" class="hidden"><span class="word-token word-ext-kanji" style="font-size:0.75rem;padding:0 5px;">黄点線</span> 原稿外の漢字</span>
+        </div>
+        <div id="hiragana-note" class="hint-small hidden">
+          ※漢字の読みへの自動変換は行っていないため、Chromeの音声認識が原稿外の漢字を返した場合は一致率が低く表示されることがあります。
+        </div>
+      </div>
+
+      <!-- 単語カバー率 -->
+      <div id="coverage-box" class="coverage-box hidden">
+        <span class="coverage-label">単語カバー率（音声認識率）</span>
+        <span id="coverage-value" class="coverage-value">0.0%</span>
+        <span id="coverage-detail" class="coverage-detail"></span>
+      </div>
+
+      <!-- 自分の録音再生 -->
+      <div id="playback-panel" class="panel audio-playback-wrap hidden">
+        <div class="panel-label">
+          <span>あなたの録音を確認する</span>
+        </div>
+        <audio id="recorded-audio" controls></audio>
+        <div class="hint-small">
+          ※この録音はまだ提出されていません。下の確定ボタンを押すとGoogleドライブへ保存されます。
+        </div>
+      </div>
+
+      <!-- 開始ボタン / 停止ボタン -->
+      <div id="ready-controls">
+        <button id="start-btn" type="button" class="btn btn-record btn-block">
+          録音を開始する
+        </button>
+      </div>
+
+      <div id="recording-controls" class="hidden">
+        <button id="stop-btn" type="button" class="btn btn-stop btn-block hidden">
+          録音を停止する
+        </button>
+        <div id="auto-stop-note" class="hint-small" style="text-align: center;"></div>
+      </div>
+
+      <!-- 確認・提出コントロール（保存ステータスは確定ボタンのすぐ上） -->
+      <div id="review-controls" class="hidden">
+        <div id="saving-status" class="saving-status hidden" aria-live="polite"></div>
+        <div class="btn-row">
+          <button id="retry-btn" type="button" class="btn btn-secondary hidden">
+            やり直す（再録音）
+          </button>
+          <button id="submit-next-btn" type="button" class="btn btn-success">
+            確定して次へ進む
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 完了画面 -->
+    <section id="screen-done" class="card hidden">
+      <div id="done-banner" class="notice notice-success">
+        <strong id="done-title">すべての課題の提出が完了しました！</strong>
+        <p id="done-message" style="margin: 6px 0 0;"></p>
+      </div>
+
+      <div id="done-summary-wrap" class="hidden">
+        <h3 style="margin: 10px 0 6px; font-size: 1.05rem;">今回提出したタスク一覧</h3>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>課題名</th>
+              <th>タスク</th>
+              <th class="num">単語カバー率</th>
+            </tr>
+          </thead>
+          <tbody id="done-summary-body"></tbody>
+        </table>
+      </div>
+
+      <button id="done-back-btn" type="button" class="btn btn-primary btn-block">
+        最初の画面へ戻る
+      </button>
+    </section>
+
+    <!-- ④ 公開課題なし画面 -->
+    <section id="screen-empty" class="card hidden">
+      <div class="notice notice-warning">
+        <strong>公開されている課題がありません</strong>
+        <p style="margin: 6px 0 0;">
+          管理用スプレッドシートの「②課題設定」タブで、L列（公開状態）が「公開」になっている課題があるかご確認ください。
+        </p>
+      </div>
+      <button id="empty-back-btn" type="button" class="btn btn-secondary btn-block">
+        最初の画面へ戻る
+      </button>
+    </section>
+
+    <p class="footer-note">推奨環境：PC版 Google Chrome・イヤホン着用</p>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 定数・マイクチェック既定値
+      // ============================================================
+      const AUDIO_DIR = 'audio/';
+      const MIC_CHECK_TASK = {
+        taskId: 'MC',
+        title: 'マイクチェック',
+        audioFile: 'MCheck.mp3',
+        taskType: 'SR',
+        order: 1,
+        label: 'Synchro-Reading',
+        displayLabel: 'マイクチェック（SR）',
+        allowRetry: true,
+        isMicCheck: true,
+        displayScript: 'この音声を聞きながら画面の文字を読んで録音してください。音声認識の結果は表示されていますか？自分の声はクリアに聞こえますか？イヤホンとマイクの設定を調整してください。',
+        readingScript: 'このおんせいをききながらがめんのもじをよんでろくおんしてください。おんせいにんしきのけっかはひょうじされていますか？じぶんのこえはくりあにきこえますか？いやほんとまいくのせっていをちょうせいしてください。'
+      };
+
+      const AUTO_STOP_DELAY_MS = 2000;   // モデル音声終了後の自動停止余白（2秒）
+      const STOP_GUARD_MS = 3000;        // 録音開始後の誤タップ停止防止（3秒）
+      const NAV_COOLDOWN_MS = 1000;      // ボタン連打・ページ飛ばし防止（1秒）
+      const SPEECH_KEEPALIVE_MS = 50;    // 音声認識の自動再接続間隔（50ms）
+      const SPEECH_FLUSH_WAIT_MS = 450;  // 停止時の最終認識結果待ち
+
+      // ============================================================
+      // DOM参照
+      // ============================================================
+      const el = {
+        siteTitle: document.getElementById('site-title'),
+        screenLogin: document.getElementById('screen-login'),
+        screenTask: document.getElementById('screen-task'),
+        screenDone: document.getElementById('screen-done'),
+        screenEmpty: document.getElementById('screen-empty'),
+
+        connStatus: document.getElementById('conn-status'),
+        connStatusText: document.getElementById('conn-status-text'),
+        resumeNoticeItem: document.getElementById('resume-notice-item'),
+        browserWarning: document.getElementById('browser-warning'),
+        configWarning: document.getElementById('config-warning'),
+        studentIdInput: document.getElementById('student-id-input'),
+        loginError: document.getElementById('login-error'),
+        loginBtn: document.getElementById('login-btn'),
+
+        studentBadge: document.getElementById('student-badge'),
+        progressText: document.getElementById('progress-text'),
+        progressFill: document.getElementById('progress-fill'),
+        logoutBtn: document.getElementById('logout-btn'),
+        skippedNotice: document.getElementById('skipped-notice'),
+        taskTitle: document.getElementById('task-title'),
+        taskTypeBadge: document.getElementById('task-type-badge'),
+        taskInstruction: document.getElementById('task-instruction'),
+        stateBanner: document.getElementById('state-banner'),
+        stateDot: document.getElementById('state-dot'),
+        stateText: document.getElementById('state-text'),
+        recordingTimer: document.getElementById('recording-timer'),
+
+        scriptPanelTitle: document.getElementById('script-panel-title'),
+        retryRulePill: document.getElementById('retry-rule-pill'),
+        scriptHiddenBox: document.getElementById('script-hidden-box'),
+        scriptText: document.getElementById('script-text'),
+        taskError: document.getElementById('task-error'),
+
+        recognitionPanel: document.getElementById('recognition-panel'),
+        recognitionPanelTitle: document.getElementById('recognition-panel-title'),
+        kanjiRuleBadge: document.getElementById('kanji-rule-badge'),
+        liveTranscript: document.getElementById('live-transcript'),
+        tokenDiffView: document.getElementById('token-diff-view'),
+        diffLegend: document.getElementById('diff-legend'),
+        legendExtKanji: document.getElementById('legend-ext-kanji'),
+        hiraganaNote: document.getElementById('hiragana-note'),
+
+        coverageBox: document.getElementById('coverage-box'),
+        coverageValue: document.getElementById('coverage-value'),
+        coverageDetail: document.getElementById('coverage-detail'),
+
+        playbackPanel: document.getElementById('playback-panel'),
+        recordedAudio: document.getElementById('recorded-audio'),
+
+        readyControls: document.getElementById('ready-controls'),
+        startBtn: document.getElementById('start-btn'),
+        recordingControls: document.getElementById('recording-controls'),
+        stopBtn: document.getElementById('stop-btn'),
+        autoStopNote: document.getElementById('auto-stop-note'),
+        reviewControls: document.getElementById('review-controls'),
+        savingStatus: document.getElementById('saving-status'),
+        retryBtn: document.getElementById('retry-btn'),
+        submitNextBtn: document.getElementById('submit-next-btn'),
+
+        doneBanner: document.getElementById('done-banner'),
+        doneTitle: document.getElementById('done-title'),
+        doneMessage: document.getElementById('done-message'),
+        doneSummaryWrap: document.getElementById('done-summary-wrap'),
+        doneSummaryBody: document.getElementById('done-summary-body'),
+        doneBackBtn: document.getElementById('done-back-btn'),
+        emptyBackBtn: document.getElementById('empty-back-btn')
+      };
+
+      // ============================================================
+      // アプリ状態
+      // ============================================================
+      const state = {
+        config: null,
+        studentId: '',
+        submittedKeys: new Set(),
+        queue: [],
+        totalPlanned: 0,
+        skippedCount: 0,
+        currentIndex: 0,
+        sessionResults: [],
+        phase: 'login', // login | ready | recording | processing | review | saving | done | empty
+
+        // Audio / Recording
+        audioCtx: null,
+        audioBufferCache: new Map(),
+        activeSourceNode: null,
+        activeGainNode: null,
+        fallbackAudioEl: null,
+        mediaStream: null,
+        mediaRecorder: null,
+        recordedChunks: [],
+        recordedBlob: null,
+        recordedMimeType: 'audio/webm',
+        recordedObjectUrl: '',
+
+        // Speech recognition (Keep-Alive)
+        recognition: null,
+        isRecordingActive: false,
+        manualStopRequested: false,
+        accumulatedFinal: '',
+        currentSessionFinal: '',
+        currentInterim: '',
+        lastTranscript: '',
+        lastCoverageRatio: 0,
+        recordingSessionId: 0,
+
+        // Timers
+        elapsedTimerId: null,
+        stopGuardTimerId: null,
+        autoStopTimerId: null,
+        autoStopFailsafeTimerId: null,
+        keepAliveTimerId: null,
+        recordingStartMs: 0,
+        targetDurationSec: 0,
+
+        // Anti-double-click cooldown
+        cooldownUntil: 0,
+        isBusy: false
+      };
+
+      // ============================================================
+      // 初期化・事前読み込み
+      // ============================================================
+      function init() {
+        checkBrowserSupport();
+        bindEvents();
+        if (!isGasUrlConfigured()) {
+          showConfigWarning(
+            'GASのウェブアプリURLがまだ設定されていません。index.html をメモ帳等で開き、先頭付近の GAS_WEB_APP_URL にステップ2のURLを貼り付けて保存してください。'
+          );
+          setConnStatus('error', 'GAS URL未設定');
+          return;
+        }
+        preloadConfig();
+      }
+
+      function isGasUrlConfigured() {
+        if (typeof GAS_WEB_APP_URL !== 'string') return false;
+        const u = GAS_WEB_APP_URL.trim();
+        return u.startsWith('https://script.google.com/') && u.includes('/exec');
+      }
+
+      function checkBrowserSupport() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const hasMic = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        if (!SR || !hasMic) {
+          el.browserWarning.classList.remove('hidden');
+        }
+      }
+
+      function showConfigWarning(msg) {
+        el.configWarning.textContent = msg;
+        el.configWarning.classList.remove('hidden');
+      }
+
+      function setConnStatus(mode, text) {
+        el.connStatus.className = 'conn-status' + (mode ? ' ' + mode : '');
+        el.connStatusText.textContent = text;
+      }
+
+      async function preloadConfig() {
+        setConnStatus('', '課題設定を読み込んでいます…');
+        try {
+          const url = GAS_WEB_APP_URL.trim() + '?action=init&_t=' + Date.now();
+          const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || '設定データの取得に失敗しました。');
+          }
+          state.config = data.config;
+          applyPageTitle(data.config && data.config.pageTitle);
+          applyResumeNotice(data.config);
+          const count = Array.isArray(data.tasks) ? data.tasks.length : 0;
+          setConnStatus('ready', '準備完了（公開課題 ' + count + '件）');
+        } catch (err) {
+          setConnStatus('error', '接続確認に失敗（認証時に再試行します）');
+        }
+      }
+
+      function applyPageTitle(title) {
+        const t = String(title || '').trim() || '日本語シャドーイング課題';
+        el.siteTitle.textContent = t;
+        document.title = t;
+      }
+
+      function applyResumeNotice(config) {
+        if (!el.resumeNoticeItem || !config) return;
+        if (config.allowResubmit) {
+          el.resumeNoticeItem.textContent = '何度でも再提出できる設定のため、ログインすると毎回最初のタスクから始まります。';
+        } else {
+          el.resumeNoticeItem.textContent = '途中でブラウザを閉じても、確定（提出）済みのタスクはスキップされ、未提出のタスクから続きを再開できます。';
+        }
+      }
+
+      // ============================================================
+      // イベント登録
+      // ============================================================
+      function bindEvents() {
+        el.loginBtn.addEventListener('click', handleLogin);
+        el.studentIdInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.isComposing) {
+            e.preventDefault();
+            handleLogin();
+          }
+        });
+
+        el.startBtn.addEventListener('click', function () {
+          if (inCooldownOrBusy()) return;
+          startCooldown();
+          startTaskRecording();
+        });
+
+        el.stopBtn.addEventListener('click', function () {
+          if (inCooldownOrBusy()) return;
+          startCooldown();
+          stopTaskRecording('manual');
+        });
+
+        el.retryBtn.addEventListener('click', function () {
+          if (inCooldownOrBusy()) return;
+          startCooldown();
+          resetCurrentTaskForRetry();
+        });
+
+        el.submitNextBtn.addEventListener('click', function () {
+          if (inCooldownOrBusy()) return;
+          startCooldown();
+          submitCurrentTask();
+        });
+
+        el.logoutBtn.addEventListener('click', function () {
+          if (inCooldownOrBusy()) return;
+          if (state.phase === 'recording' || state.phase === 'review') {
+            const ok = window.confirm('現在の録音はまだ提出されていません。ログアウトして最初の画面に戻りますか？');
+            if (!ok) return;
+          }
+          startCooldown();
+          logoutToLogin();
+        });
+
+        el.doneBackBtn.addEventListener('click', function () {
+          if (inCooldownOrBusy()) return;
+          startCooldown();
+          logoutToLogin();
+        });
+
+        el.emptyBackBtn.addEventListener('click', function () {
+          if (inCooldownOrBusy()) return;
+          startCooldown();
+          logoutToLogin();
+        });
+
+        window.addEventListener('beforeunload', function (e) {
+          if (state.phase === 'recording' || state.phase === 'review' || state.phase === 'saving') {
+            e.preventDefault();
+            e.returnValue = '';
+          }
+        });
+      }
+
+      function inCooldownOrBusy() {
+        return state.isBusy || Date.now() < state.cooldownUntil;
+      }
+
+      function startCooldown() {
+        state.cooldownUntil = Date.now() + NAV_COOLDOWN_MS;
+      }
+
+      function showScreen(target) {
+        [el.screenLogin, el.screenTask, el.screenDone, el.screenEmpty].forEach(function (s) {
+          s.classList.add('hidden');
+        });
+        target.classList.remove('hidden');
+      }
+
+      // ============================================================
+      // ログイン・課題キュー生成
+      // ============================================================
+      async function handleLogin() {
+        if (inCooldownOrBusy()) return;
+        startCooldown();
+        el.loginError.classList.add('hidden');
+
+        if (!isGasUrlConfigured()) {
+          showLoginError('GAS_WEB_APP_URL が未設定です。マニュアルのステップ4-1を確認してください。');
+          return;
+        }
+
+        const rawId = toHalfWidth(el.studentIdInput.value).trim();
+        if (!rawId) {
+          showLoginError('学生コードを入力してください。');
+          el.studentIdInput.focus();
+          return;
+        }
+
+        state.isBusy = true;
+        el.loginBtn.disabled = true;
+        el.loginBtn.textContent = '認証中…';
+
+        try {
+          const res = await fetch(GAS_WEB_APP_URL.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'login',
+              studentId: rawId
+            }),
+            redirect: 'follow'
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) {
+            showLoginError((data && data.error) || '認証に失敗しました。学生コードをご確認ください。');
+            return;
+          }
+
+          state.config = data.config;
+          state.studentId = data.studentId;
+          state.submittedKeys = new Set(Array.isArray(data.submittedKeys) ? data.submittedKeys : []);
+          state.sessionResults = [];
+          applyPageTitle(state.config && state.config.pageTitle);
+          applyResumeNotice(state.config);
+
+          const tasks = Array.isArray(data.tasks) ? data.tasks : [];
+          if (tasks.length === 0) {
+            state.phase = 'empty';
+            showScreen(el.screenEmpty);
+            return;
+          }
+
+          const fullQueue = buildQueue(state.config, tasks);
+          state.totalPlanned = fullQueue.length;
+
+          if (state.config && !state.config.allowResubmit) {
+            state.queue = fullQueue.filter(function (step) {
+              return !state.submittedKeys.has(step.key);
+            });
+            state.skippedCount = fullQueue.length - state.queue.length;
+          } else {
+            state.queue = fullQueue;
+            state.skippedCount = 0;
+          }
+
+          if (state.queue.length === 0) {
+            showDoneScreen(true);
+            return;
+          }
+
+          state.currentIndex = 0;
+          el.studentBadge.textContent = '学生コード：' + state.studentId;
+          showScreen(el.screenTask);
+          renderCurrentStep();
+        } catch (err) {
+          showLoginError('サーバーへの接続に失敗しました。通信環境とGASのデプロイ設定（アクセスできるユーザー：全員）をご確認ください。');
+        } finally {
+          state.isBusy = false;
+          el.loginBtn.disabled = false;
+          el.loginBtn.textContent = '認証して課題を開始する';
+        }
+      }
+
+      function showLoginError(msg) {
+        el.loginError.textContent = msg;
+        el.loginError.classList.remove('hidden');
+      }
+
+      function buildQueue(config, tasks) {
+        const list = [];
+
+        if (config && config.micCheckEnabled) {
+          const mcAudio = config.micCheckAudioFile || MIC_CHECK_TASK.audioFile;
+          const mcBase = stripExtension(mcAudio);
+          list.push({
+            key: buildTaskKey(MIC_CHECK_TASK.taskId, mcBase, MIC_CHECK_TASK.taskType, MIC_CHECK_TASK.order),
+            taskId: MIC_CHECK_TASK.taskId,
+            title: MIC_CHECK_TASK.title,
+            audioFile: mcAudio,
+            audioBase: mcBase,
+            taskType: MIC_CHECK_TASK.taskType,
+            order: MIC_CHECK_TASK.order,
+            displayLabel: MIC_CHECK_TASK.displayLabel,
+            allowRetry: true,
+            isMicCheck: true,
+            displayScript: MIC_CHECK_TASK.displayScript,
+            readingScript: MIC_CHECK_TASK.readingScript
+          });
+        }
+
+        tasks.forEach(function (t) {
+          const audioBase = t.audioBase || stripExtension(t.audioFile);
+          (t.steps || []).forEach(function (s) {
+            list.push({
+              key: buildTaskKey(t.taskId, audioBase, s.taskType, s.order),
+              taskId: t.taskId,
+              title: t.title,
+              audioFile: t.audioFile,
+              audioBase: audioBase,
+              taskType: s.taskType,
+              order: s.order,
+              displayLabel: s.displayLabel || s.label || s.taskType,
+              allowRetry: !!s.allowRetry,
+              isMicCheck: false,
+              displayScript: t.displayScript || '',
+              readingScript: t.readingScript || ''
+            });
+          });
+        });
+
+        return list;
+      }
+
+      function logoutToLogin() {
+        stopAllMediaAndTimers();
+        releaseRecordedObjectUrl();
+        state.recordedBlob = null;
+        state.phase = 'login';
+        el.taskError.classList.add('hidden');
+        el.loginError.classList.add('hidden');
+        showScreen(el.screenLogin);
+      }
+
+      // ============================================================
+      // 課題画面描画
+      // ============================================================
+      function renderCurrentStep() {
+        stopAllMediaAndTimers();
+        releaseRecordedObjectUrl();
+        state.recordedBlob = null;
+        state.lastTranscript = '';
+        state.lastCoverageRatio = 0;
+        state.accumulatedFinal = '';
+        state.currentSessionFinal = '';
+        state.currentInterim = '';
+        state.targetDurationSec = 0;
+        state.phase = 'ready';
+
+        const step = state.queue[state.currentIndex];
+        const totalRemaining = state.queue.length;
+        const doneBeforeCount = state.skippedCount + state.currentIndex;
+        const pct = state.totalPlanned > 0 ? Math.round((doneBeforeCount / state.totalPlanned) * 100) : 0;
+
+        el.progressText.textContent = '残りタスク ' + (state.currentIndex + 1) + ' / ' + totalRemaining +
+          (state.skippedCount > 0 ? '（全体 ' + (doneBeforeCount + 1) + ' / ' + state.totalPlanned + '）' : '');
+        el.progressFill.style.width = pct + '%';
+
+        if (state.skippedCount > 0 && state.currentIndex === 0) {
+          el.skippedNotice.textContent = '提出済みの ' + state.skippedCount + ' タスクを自動でスキップしました。未提出のタスクから再開します。';
+          el.skippedNotice.classList.remove('hidden');
+        } else {
+          el.skippedNotice.classList.add('hidden');
+        }
+
+        el.taskTitle.textContent = step.title;
+        el.taskTypeBadge.textContent = step.displayLabel;
+        el.taskTypeBadge.className = 'badge ' + (step.isMicCheck ? 'badge-mic' : 'badge-type');
+
+        // 説明文
+        if (step.isMicCheck) {
+          el.taskInstruction.textContent = 'イヤホンを着用し、流れる音声に合わせて画面の文字を読み上げてください。録音後に自分の声がクリアに聞こえるか確認できます。';
+        } else if (step.taskType === 'SH') {
+          el.taskInstruction.textContent = 'モデル音声を聞きながら、少し遅れて声に出して復唱してください（シャドーイング）。終了2秒後に自動で停止します。';
+        } else if (step.taskType === 'SR') {
+          el.taskInstruction.textContent = 'モデル音声を聞きながら、画面の原稿を見て同時に読んでください（シンクロリーディング）。終了2秒後に自動で停止します。';
+        } else {
+          el.taskInstruction.textContent = 'モデル音声は流れませんが、参照音声の長さ＋2秒で自動停止します。画面の原稿を声に出して読んでください。';
+        }
+
+        el.retryRulePill.textContent = step.allowRetry ? 'やり直し：可' : 'やり直し：不可';
+
+        // 原稿表示（SH中は非表示）
+        if (step.taskType === 'SH') {
+          el.scriptPanelTitle.textContent = '課題原稿（シャドーイング中は非表示）';
+          el.scriptHiddenBox.classList.remove('hidden');
+          el.scriptText.classList.add('hidden');
+          el.scriptText.textContent = step.displayScript;
+        } else {
+          el.scriptPanelTitle.textContent = '課題原稿';
+          el.scriptHiddenBox.classList.add('hidden');
+          el.scriptText.classList.remove('hidden');
+          el.scriptText.textContent = step.displayScript;
+        }
+
+        // パネル初期化
+        setBanner('ready', '準備ができました。「録音を開始する」を押してください。', '00:00');
+        el.taskError.classList.add('hidden');
+        el.recognitionPanel.classList.add('hidden');
+        el.liveTranscript.textContent = '';
+        el.liveTranscript.classList.remove('hidden');
+        el.tokenDiffView.classList.add('hidden');
+        el.diffLegend.classList.add('hidden');
+        el.hiraganaNote.classList.add('hidden');
+        el.coverageBox.classList.add('hidden');
+        el.playbackPanel.classList.add('hidden');
+        el.recordedAudio.removeAttribute('src');
+        el.recordedAudio.load();
+
+        el.readyControls.classList.remove('hidden');
+        el.recordingControls.classList.add('hidden');
+        el.reviewControls.classList.add('hidden');
+        el.savingStatus.classList.add('hidden');
+        el.savingStatus.className = 'saving-status hidden';
+
+        el.startBtn.disabled = false;
+        el.startBtn.textContent = '録音を開始する';
+
+        // 音声ファイル事前取得（RDも無音再生で自動停止するため事前取得）
+        prefetchAudioRaw(AUDIO_DIR + step.audioFile);
+      }
+
+      function setBanner(mode, message, timerText) {
+        el.stateBanner.className = 'state-banner';
+        el.stateDot.className = 'dot hidden';
+        if (mode === 'recording') {
+          el.stateBanner.classList.add('recording');
+          el.stateDot.className = 'dot pulse';
+        } else if (mode === 'done') {
+          el.stateBanner.classList.add('done');
+        }
+        el.stateText.textContent = message;
+        if (typeof timerText === 'string') {
+          el.recordingTimer.textContent = timerText;
+        }
+      }
+
+      function showTaskError(msg) {
+        el.taskError.textContent = msg;
+        el.taskError.classList.remove('hidden');
+      }
+
+      // ============================================================
+      // 音声読み込み（ステレオ→モノラル合成・Web Audio API）
+      // ============================================================
+      function ensureAudioContext() {
+        if (!state.audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) state.audioCtx = new AC();
+        }
+        if (state.audioCtx && state.audioCtx.state === 'suspended') {
+          return state.audioCtx.resume().catch(function () {});
+        }
+        return Promise.resolve();
+      }
+
+      function prefetchAudioRaw(url) {
+        if (state.audioBufferCache.has(url)) return;
+        fetch(url, { cache: 'no-cache' })
+          .then(function (res) {
+            if (!res.ok) return null;
+            return res.arrayBuffer();
+          })
+          .then(function (buf) {
+            if (buf && !state.audioBufferCache.has(url)) {
+              state.audioBufferCache.set(url, { raw: buf, buffer: null });
+            }
+          })
+          .catch(function () {});
+      }
+
+      async function loadMonoAudioBuffer(url) {
+        await ensureAudioContext();
+        if (!state.audioCtx) {
+          throw new Error('Web Audio API 非対応');
+        }
+
+        const cached = state.audioBufferCache.get(url);
+        if (cached && cached.buffer) {
+          return cached.buffer;
+        }
+
+        let rawBuf = cached && cached.raw ? cached.raw : null;
+        if (!rawBuf) {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (!res.ok) {
+            const err = new Error('音声ファイル「' + url + '」が見つかりません。GitHubの audio フォルダ内にアップロードされているか確認してください。（HTTP ' + res.status + '）');
+            err.isMissingAudio = true;
+            throw err;
+          }
+          rawBuf = await res.arrayBuffer();
+        }
+
+        const decoded = await state.audioCtx.decodeAudioData(rawBuf.slice(0));
+        let monoBuffer = decoded;
+
+        if (decoded.numberOfChannels > 1) {
+          const numCh = decoded.numberOfChannels;
+          const length = decoded.length;
+          monoBuffer = state.audioCtx.createBuffer(1, length, decoded.sampleRate);
+          const out = monoBuffer.getChannelData(0);
+          for (let ch = 0; ch < numCh; ch++) {
+            const chData = decoded.getChannelData(ch);
+            for (let i = 0; i < length; i++) {
+              out[i] += chData[i] / numCh;
+            }
+          }
+        }
+
+        state.audioBufferCache.set(url, { raw: rawBuf, buffer: monoBuffer });
+        return monoBuffer;
+      }
+
+      // ============================================================
+      // 録音・音声認識（Keep-Alive）制御
+      // ============================================================
+      async function startTaskRecording() {
+        stopAllMediaAndTimers();
+        el.taskError.classList.add('hidden');
+
+        const step = state.queue[state.currentIndex];
+        const sessionId = ++state.recordingSessionId;
+
+        el.startBtn.disabled = true;
+        el.startBtn.textContent = 'マイクと音声を準備中…';
+
+        // 1. AudioContext のアンロック
+        await ensureAudioContext();
+
+        // 2. 参照音声の事前デコード（RDは無音再生＋終了2秒後自動停止のために使用）
+        const isSilentPlayback = (step.taskType === 'RD');
+        let monoBuffer = null;
+        let useFallbackAudio = false;
+        const audioUrl = AUDIO_DIR + step.audioFile;
+
+        try {
+          monoBuffer = await loadMonoAudioBuffer(audioUrl);
+        } catch (err) {
+          if (err && err.isMissingAudio) {
+            showTaskError(err.message);
+            el.startBtn.disabled = false;
+            el.startBtn.textContent = '録音を開始する';
+            return;
+          }
+          // デコード失敗時は標準<audio>にフォールバック
+          useFallbackAudio = true;
+        }
+
+        // 3. マイク取得（Chrome通話用フィルタ無効化）
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: true
+            }
+          });
+        } catch (err) {
+          showTaskError('マイクにアクセスできませんでした。ブラウザのアドレスバー付近のアイコンからマイクの使用を「許可」して、もう一度お試しください。');
+          el.startBtn.disabled = false;
+          el.startBtn.textContent = '録音を開始する';
+          return;
+        }
+
+        if (sessionId !== state.recordingSessionId) {
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          return;
+        }
+
+        state.mediaStream = stream;
+        state.recordedChunks = [];
+        state.recordedBlob = null;
+        state.accumulatedFinal = '';
+        state.currentSessionFinal = '';
+        state.currentInterim = '';
+        state.manualStopRequested = false;
+        state.isRecordingActive = true;
+        state.phase = 'recording';
+
+        // 4. MediaRecorder 開始
+        const mimeType = chooseSupportedMimeType();
+        state.recordedMimeType = mimeType || 'audio/webm';
+        try {
+          state.mediaRecorder = mimeType
+            ? new MediaRecorder(stream, { mimeType: mimeType })
+            : new MediaRecorder(stream);
+        } catch (e) {
+          state.mediaRecorder = new MediaRecorder(stream);
+          state.recordedMimeType = state.mediaRecorder.mimeType || 'audio/webm';
+        }
+
+        state.mediaRecorder.ondataavailable = function (ev) {
+          if (ev.data && ev.data.size > 0) {
+            state.recordedChunks.push(ev.data);
+          }
+        };
+
+        state.mediaRecorder.onstop = function () {
+          finalizeRecordingSession(sessionId);
+        };
+
+        state.mediaRecorder.start(500);
+
+        // 5. 音声認識（ja-JP, Keep-Alive 50ms）開始
+        startSpeechRecognition(sessionId);
+
+        // 6. UIを録音中状態へ
+        el.readyControls.classList.add('hidden');
+        el.recordingControls.classList.remove('hidden');
+        el.recognitionPanel.classList.remove('hidden');
+        el.recognitionPanelTitle.textContent = '音声認識の結果（リアルタイム）';
+        el.kanjiRuleBadge.textContent = (state.config && state.config.kanjiRuleLabel) || '';
+        el.liveTranscript.textContent = '';
+        el.liveTranscript.classList.remove('hidden');
+        el.tokenDiffView.classList.add('hidden');
+        el.diffLegend.classList.add('hidden');
+        el.hiraganaNote.classList.add('hidden');
+
+        state.recordingStartMs = Date.now();
+        state.targetDurationSec = (isSilentPlayback && monoBuffer && isFinite(monoBuffer.duration) && monoBuffer.duration > 0)
+          ? (monoBuffer.duration + AUTO_STOP_DELAY_MS / 1000)
+          : 0;
+        const initTimerText = state.targetDurationSec > 0
+          ? ('00:00 / ' + formatMMSS(Math.ceil(state.targetDurationSec)))
+          : '00:00';
+        const recordingBannerMsg = (step.taskType === 'SH')
+          ? '録音中… 音声を聞きながら声に出して復唱してください'
+          : (isSilentPlayback ? '録音中… 画面の原稿を声に出して読んでください' : '録音中… 声に出して読んでください');
+        setBanner('recording', recordingBannerMsg, initTimerText);
+        state.elapsedTimerId = setInterval(updateElapsedTimer, 250);
+
+        // 7. 停止ボタン表示ルール＆3秒誤タップガード（全タスク共通：やり直し可のみ表示）
+        const mustShowStopBtn = step.allowRetry;
+        if (mustShowStopBtn) {
+          el.stopBtn.classList.remove('hidden');
+          setupStopGuard();
+          el.autoStopNote.textContent = isSilentPlayback
+            ? '参照音声の長さ＋2秒で自動停止します（3秒後から手動停止も可能です）。'
+            : 'モデル音声終了の2秒後に自動で停止します（3秒後から手動停止も可能です）。';
+        } else {
+          el.stopBtn.classList.add('hidden');
+          el.autoStopNote.textContent = isSilentPlayback
+            ? 'やり直し不可タスクのため、参照音声の長さ＋2秒で自動停止します。'
+            : 'やり直し不可タスクのため、モデル音声終了の2秒後に自動で録音停止します。';
+        }
+
+        // 8. 参照音声再生（RDは無音再生）＋終了後+2秒自動停止
+        if (monoBuffer && state.audioCtx) {
+          playMonoBuffer(monoBuffer, sessionId, isSilentPlayback);
+        } else if (useFallbackAudio) {
+          playFallbackAudio(audioUrl, sessionId, isSilentPlayback);
+        } else {
+          showEmergencyStopButton('参照音声を再生できないため、発話が終わったら「録音を停止する」を押してください。');
+        }
+      }
+
+      function chooseSupportedMimeType() {
+        const candidates = [
+          'audio/webm;codecs=opus',
+          'audio/webm',
+          'audio/mp4',
+          'audio/ogg;codecs=opus'
+        ];
+        if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+          return '';
+        }
+        for (let i = 0; i < candidates.length; i++) {
+          if (MediaRecorder.isTypeSupported(candidates[i])) {
+            return candidates[i];
+          }
+        }
+        return '';
+      }
+
+      function setupStopGuard() {
+        clearInterval(state.stopGuardTimerId);
+        let remain = Math.ceil(STOP_GUARD_MS / 1000);
+        el.stopBtn.disabled = true;
+        el.stopBtn.textContent = '録音を停止する（あと' + remain + '秒）';
+        state.stopGuardTimerId = setInterval(function () {
+          remain -= 1;
+          if (remain <= 0) {
+            clearInterval(state.stopGuardTimerId);
+            state.stopGuardTimerId = null;
+            el.stopBtn.disabled = false;
+            el.stopBtn.textContent = '録音を停止する';
+          } else {
+            el.stopBtn.textContent = '録音を停止する（あと' + remain + '秒）';
+          }
+        }, 1000);
+      }
+
+      function formatMMSS(totalSec) {
+        const safe = Math.max(0, Math.floor(totalSec));
+        const m = String(Math.floor(safe / 60)).padStart(2, '0');
+        const s = String(safe % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function updateElapsedTimer() {
+        const sec = Math.floor((Date.now() - state.recordingStartMs) / 1000);
+        if (state.targetDurationSec > 0) {
+          const capSec = Math.ceil(state.targetDurationSec);
+          el.recordingTimer.textContent = formatMMSS(Math.min(sec, capSec)) + ' / ' + formatMMSS(capSec);
+        } else {
+          el.recordingTimer.textContent = formatMMSS(sec);
+        }
+      }
+
+      function armAutoStopFailsafe(durationSec, sessionId) {
+        clearTimeout(state.autoStopFailsafeTimerId);
+        state.autoStopFailsafeTimerId = null;
+        if (!isFinite(durationSec) || durationSec <= 0) return;
+        const limitMs = Math.ceil(durationSec * 1000) + AUTO_STOP_DELAY_MS + 1500;
+        state.autoStopFailsafeTimerId = setTimeout(function () {
+          if (sessionId !== state.recordingSessionId || !state.isRecordingActive) return;
+          stopTaskRecording('auto');
+        }, limitMs);
+      }
+
+      function showEmergencyStopButton(msg) {
+        showTaskError(msg);
+        clearInterval(state.stopGuardTimerId);
+        state.stopGuardTimerId = null;
+        el.stopBtn.classList.remove('hidden');
+        el.stopBtn.disabled = false;
+        el.stopBtn.textContent = '録音を停止する';
+        el.autoStopNote.textContent = '発話が終わったら「録音を停止する」を押してください。';
+      }
+
+      function playMonoBuffer(buffer, sessionId, isSilent) {
+        try {
+          const source = state.audioCtx.createBufferSource();
+          source.buffer = buffer;
+          if (isSilent) {
+            const gainNode = state.audioCtx.createGain();
+            gainNode.gain.value = 0;
+            source.connect(gainNode);
+            gainNode.connect(state.audioCtx.destination);
+            state.activeGainNode = gainNode;
+          } else {
+            source.connect(state.audioCtx.destination);
+            state.activeGainNode = null;
+          }
+          state.activeSourceNode = source;
+
+          source.onended = function () {
+            if (sessionId !== state.recordingSessionId || !state.isRecordingActive) return;
+            scheduleAutoStop(sessionId, isSilent);
+          };
+
+          source.start(0);
+          armAutoStopFailsafe(buffer.duration, sessionId);
+        } catch (err) {
+          showEmergencyStopButton((isSilent ? '参照音声' : 'モデル音声') + 'の再生中にエラーが発生しました。発話が終わったら「録音を停止する」を押してください。');
+        }
+      }
+
+      function playFallbackAudio(url, sessionId, isSilent) {
+        const audio = new Audio(url);
+        audio.muted = !!isSilent;
+        audio.volume = isSilent ? 0 : 1;
+        state.fallbackAudioEl = audio;
+
+        audio.onloadedmetadata = function () {
+          if (sessionId !== state.recordingSessionId || !state.isRecordingActive) return;
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            if (isSilent) {
+              state.targetDurationSec = audio.duration + AUTO_STOP_DELAY_MS / 1000;
+              updateElapsedTimer();
+            }
+            armAutoStopFailsafe(audio.duration, sessionId);
+          }
+        };
+        audio.onended = function () {
+          if (sessionId !== state.recordingSessionId || !state.isRecordingActive) return;
+          scheduleAutoStop(sessionId, isSilent);
+        };
+        audio.onerror = function () {
+          if (sessionId !== state.recordingSessionId) return;
+          showEmergencyStopButton('音声ファイル「' + url + '」を再生できませんでした。発話が終わったら「録音を停止する」を押してください。');
+        };
+        audio.play().catch(function () {
+          if (sessionId !== state.recordingSessionId) return;
+          showEmergencyStopButton((isSilent ? '参照音声' : 'モデル音声') + 'の自動再生がブロックされました。発話が終わったら「録音を停止する」を押してください。');
+        });
+      }
+
+      function scheduleAutoStop(sessionId, isSilent) {
+        clearTimeout(state.autoStopTimerId);
+        clearTimeout(state.autoStopFailsafeTimerId);
+        state.autoStopFailsafeTimerId = null;
+        setBanner('recording', isSilent ? 'まもなく録音を自動停止します（あと2秒）…' : 'モデル音声が終了しました。あと2秒で録音を自動停止します…');
+        state.autoStopTimerId = setTimeout(function () {
+          if (sessionId !== state.recordingSessionId || !state.isRecordingActive) return;
+          stopTaskRecording('auto');
+        }, AUTO_STOP_DELAY_MS);
+      }
+
+      // ============================================================
+      // Web Speech API（ja-JP・50ms Keep-Alive自動再接続）
+      // ============================================================
+      function startSpeechRecognition(sessionId) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return;
+
+        const recognition = new SR();
+        recognition.lang = 'ja-JP';
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+
+        recognition.onresult = function (event) {
+          if (sessionId !== state.recordingSessionId) return;
+          let sFinal = '';
+          let sInterim = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            const txt = (res[0] && res[0].transcript) ? res[0].transcript : '';
+            if (res.isFinal) {
+              sFinal += txt;
+            } else {
+              sInterim += txt;
+            }
+          }
+          state.currentSessionFinal = sFinal;
+          state.currentInterim = sInterim;
+          renderLiveTranscript();
+        };
+
+        recognition.onerror = function (event) {
+          if (sessionId !== state.recordingSessionId) return;
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            showTaskError('音声認識の権限が許可されていません。Google Chromeのマイク設定を確認してください。');
+            state.manualStopRequested = true;
+          }
+          // no-speech / aborted / network は onend の Keep-Alive に任せて継続
+        };
+
+        recognition.onend = function () {
+          if (sessionId !== state.recordingSessionId) return;
+          commitSessionTranscript();
+          renderLiveTranscript();
+
+          if (state.isRecordingActive && !state.manualStopRequested) {
+            clearTimeout(state.keepAliveTimerId);
+            state.keepAliveTimerId = setTimeout(function () {
+              if (sessionId !== state.recordingSessionId || !state.isRecordingActive || state.manualStopRequested) {
+                return;
+              }
+              try {
+                recognition.start();
+              } catch (ignore) {}
+            }, SPEECH_KEEPALIVE_MS);
+          }
+        };
+
+        state.recognition = recognition;
+        try {
+          recognition.start();
+        } catch (ignore) {}
+      }
+
+      function commitSessionTranscript() {
+        const chunk = (state.currentSessionFinal + state.currentInterim).trim();
+        if (chunk) {
+          state.accumulatedFinal = joinJapaneseSegments(state.accumulatedFinal, chunk);
+        }
+        state.currentSessionFinal = '';
+        state.currentInterim = '';
+      }
+
+      function joinJapaneseSegments(prev, next) {
+        if (!prev) return next;
+        if (!next) return prev;
+        const lastCh = prev.charAt(prev.length - 1);
+        const firstCh = next.charAt(0);
+        if (/[A-Za-z0-9]/.test(lastCh) && /[A-Za-z0-9]/.test(firstCh)) {
+          return prev + ' ' + next;
+        }
+        return prev + next;
+      }
+
+      function renderLiveTranscript() {
+        const fixed = joinJapaneseSegments(state.accumulatedFinal, state.currentSessionFinal);
+        el.liveTranscript.textContent = '';
+        const spanFixed = document.createElement('span');
+        spanFixed.textContent = fixed;
+        el.liveTranscript.appendChild(spanFixed);
+
+        if (state.currentInterim) {
+          const spanInterim = document.createElement('span');
+          spanInterim.className = 'interim-text';
+          spanInterim.textContent = (fixed && /[A-Za-z0-9]$/.test(fixed) && /^[A-Za-z0-9]/.test(state.currentInterim) ? ' ' : '') + state.currentInterim;
+          el.liveTranscript.appendChild(spanInterim);
+        }
+      }
+
+      // ============================================================
+      // 録音停止・音声確定・カバー率計算
+      // ============================================================
+      function stopTaskRecording(reason) {
+        if (!state.isRecordingActive) return;
+        state.isRecordingActive = false;
+        state.manualStopRequested = true;
+        state.phase = 'processing';
+
+        clearInterval(state.elapsedTimerId);
+        state.elapsedTimerId = null;
+        clearInterval(state.stopGuardTimerId);
+        state.stopGuardTimerId = null;
+        clearTimeout(state.autoStopTimerId);
+        state.autoStopTimerId = null;
+        clearTimeout(state.autoStopFailsafeTimerId);
+        state.autoStopFailsafeTimerId = null;
+        clearTimeout(state.keepAliveTimerId);
+        state.keepAliveTimerId = null;
+
+        stopModelAudio();
+
+        el.stopBtn.disabled = true;
+        setBanner('ready', reason === 'auto' ? '自動停止しました。結果を集計中…' : '録音を停止しました。結果を集計中…');
+
+        if (state.recognition) {
+          try {
+            state.recognition.stop();
+          } catch (ignore) {}
+        }
+
+        if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+          try {
+            state.mediaRecorder.stop();
+          } catch (ignore) {
+            finalizeRecordingSession(state.recordingSessionId);
+          }
+        } else {
+          finalizeRecordingSession(state.recordingSessionId);
+        }
+      }
+
+      function finalizeRecordingSession(sessionId) {
+        if (sessionId !== state.recordingSessionId) return;
+
+        // マイクを解放
+        stopMicStream();
+
+        const blobType = (state.mediaRecorder && state.mediaRecorder.mimeType) || state.recordedMimeType || 'audio/webm';
+        state.recordedMimeType = blobType;
+        state.recordedBlob = new Blob(state.recordedChunks, { type: blobType });
+
+        // 最終音声認識テキストが確定するまで少し待つ
+        setTimeout(function () {
+          if (sessionId !== state.recordingSessionId) return;
+          commitSessionTranscript();
+          state.lastTranscript = state.accumulatedFinal.trim();
+
+          const step = state.queue[state.currentIndex];
+          const rule = (state.config && state.config.kanjiRule) || 'script_kanji_only';
+          const result = evaluateCoverage(step, state.lastTranscript, rule);
+          state.lastCoverageRatio = result.ratio;
+
+          showReviewState(step, result, rule);
+        }, SPEECH_FLUSH_WAIT_MS);
+      }
+
+      function showReviewState(step, result, rule) {
+        state.phase = 'review';
+
+        // SHタスクでも結果確認時には原稿を表示して振り返り可能にする
+        el.scriptPanelTitle.textContent = '課題原稿（振り返り表示）';
+        el.scriptHiddenBox.classList.add('hidden');
+        el.scriptText.classList.remove('hidden');
+        el.scriptText.textContent = step.displayScript;
+
+        setBanner('done', '録音完了！結果と音声を確認して、下のボタンで提出してください。');
+
+        // 音声認識結果の単語別ハイライト表示
+        el.recognitionPanel.classList.remove('hidden');
+        el.recognitionPanelTitle.textContent = '音声認識の結果（単語比較）';
+        el.liveTranscript.classList.add('hidden');
+        renderTokenDiff(result, rule);
+
+        // 「すべてひらがなで比較」かつ認識結果に漢字が含まれる場合の補足
+        if (rule === 'hiragana' && hasKanji(state.lastTranscript)) {
+          el.hiraganaNote.classList.remove('hidden');
+        } else {
+          el.hiraganaNote.classList.add('hidden');
+        }
+
+        // カバー率
+        el.coverageBox.classList.remove('hidden');
+        el.coverageValue.textContent = (result.ratio * 100).toFixed(1) + '%';
+        el.coverageDetail.textContent = '一致：' + result.matchedCount + '語 ／ 原稿：' + result.refCount + '語（判定ルール：' +
+          ((state.config && state.config.kanjiRuleLabel) || '原稿内の漢字のみ許可') + '）';
+
+        // 録音音声の再生プレビュー
+        releaseRecordedObjectUrl();
+        if (state.recordedBlob && state.recordedBlob.size > 0) {
+          state.recordedObjectUrl = URL.createObjectURL(state.recordedBlob);
+          el.recordedAudio.src = state.recordedObjectUrl;
+          el.playbackPanel.classList.remove('hidden');
+        }
+
+        // ボタン切り替え（やり直し可否に連動）
+        el.recordingControls.classList.add('hidden');
+        el.reviewControls.classList.remove('hidden');
+        el.savingStatus.className = 'saving-status hidden';
+
+        if (step.allowRetry) {
+          el.retryBtn.classList.remove('hidden');
+          el.retryBtn.disabled = false;
+        } else {
+          el.retryBtn.classList.add('hidden');
+        }
+
+        const isLast = (state.currentIndex === state.queue.length - 1);
+        el.submitNextBtn.disabled = false;
+        el.submitNextBtn.textContent = isLast ? '確定して完了する' : '確定して次へ進む';
+      }
+
+      function resetCurrentTaskForRetry() {
+        releaseRecordedObjectUrl();
+        state.recordedBlob = null;
+        renderCurrentStep();
+      }
+
+      // ============================================================
+      // 日本語単語分割（Intl.Segmenter）＆単語カバー率算出
+      // ============================================================
+      function evaluateCoverage(step, recognizedText, rule) {
+        const useHiragana = (rule === 'hiragana');
+        const rawRef = (useHiragana && step.readingScript) ? step.readingScript : step.displayScript;
+
+        const refForSeg = useHiragana ? kataToHira(toHalfWidth(rawRef)) : toHalfWidth(rawRef);
+        const hypForSeg = useHiragana ? kataToHira(toHalfWidth(recognizedText)) : toHalfWidth(recognizedText);
+
+        const refTokens = segmentJapaneseWords(refForSeg);
+        const hypTokens = segmentJapaneseWords(hypForSeg);
+
+        // 原稿に含まれる漢字セット（script_kanji_only ルール用）
+        const scriptKanjiSet = new Set();
+        for (const ch of step.displayScript) {
+          if (isKanjiChar(ch)) scriptKanjiSet.add(ch);
+        }
+
+        const refNorm = refTokens.map(function (t) { return normalizeToken(t, useHiragana); });
+        const hypNorm = hypTokens.map(function (t) { return normalizeToken(t, useHiragana); });
+
+        // script_kanji_only のとき、原稿にない漢字を含む認識語は一致候補から除外＋マーキング
+        const hypHasOutOfScriptKanji = hypTokens.map(function (t) {
+          if (useHiragana) return false;
+          for (const ch of t) {
+            if (isKanjiChar(ch) && !scriptKanjiSet.has(ch)) return true;
+          }
+          return false;
+        });
+
+        // LCS（順序保持）で一致語数を算出
+        const m = refNorm.length;
+        const n = hypNorm.length;
+        const dp = Array.from({ length: m + 1 }, function () {
+          return new Array(n + 1).fill(0);
+        });
+
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const matchAllowed = !hypHasOutOfScriptKanji[j - 1] && refNorm[i - 1] === hypNorm[j - 1];
+            if (matchAllowed) {
+              dp[i][j] = dp[i - 1][j - 1] + 1;
+            } else {
+              dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+          }
+        }
+
+        const matchedHypIdx = new Set();
+        let i = m;
+        let j = n;
+        while (i > 0 && j > 0) {
+          const matchAllowed = !hypHasOutOfScriptKanji[j - 1] && refNorm[i - 1] === hypNorm[j - 1];
+          if (matchAllowed && dp[i][j] === dp[i - 1][j - 1] + 1) {
+            matchedHypIdx.add(j - 1);
+            i -= 1;
+            j -= 1;
+          } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+            i -= 1;
+          } else {
+            j -= 1;
+          }
+        }
+
+        const matchedCount = dp[m][n];
+        const rawRatio = m > 0 ? matchedCount / m : 0;
+        const ratio = Math.min(1, Math.max(0, Math.round(rawRatio * 1000) / 1000));
+
+        return {
+          refTokens: refTokens,
+          hypTokens: hypTokens,
+          matchedHypIdx: matchedHypIdx,
+          hypHasOutOfScriptKanji: hypHasOutOfScriptKanji,
+          matchedCount: matchedCount,
+          refCount: m,
+          ratio: ratio
+        };
+      }
+
+      function renderTokenDiff(result, rule) {
+        el.tokenDiffView.textContent = '';
+        el.tokenDiffView.classList.remove('hidden');
+        el.diffLegend.classList.remove('hidden');
+
+        if (rule === 'script_kanji_only') {
+          el.legendExtKanji.classList.remove('hidden');
+        } else {
+          el.legendExtKanji.classList.add('hidden');
+        }
+
+        if (result.hypTokens.length === 0) {
+          const empty = document.createElement('span');
+          empty.className = 'interim-text';
+          empty.textContent = '（音声が認識されませんでした）';
+          el.tokenDiffView.appendChild(empty);
+          return;
+        }
+
+        result.hypTokens.forEach(function (tok, idx) {
+          const span = document.createElement('span');
+          span.className = 'word-token';
+          if (result.matchedHypIdx.has(idx)) {
+            span.classList.add('word-match');
+          } else if (result.hypHasOutOfScriptKanji[idx]) {
+            span.classList.add('word-ext-kanji');
+            span.title = '原稿に含まれていない漢字です';
+          } else {
+            span.classList.add('word-miss');
+          }
+          span.textContent = tok;
+          el.tokenDiffView.appendChild(span);
+        });
+      }
+
+      function segmentJapaneseWords(text) {
+        const cleaned = String(text || '').trim();
+        if (!cleaned) return [];
+        if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+          const segmenter = new Intl.Segmenter('ja', { granularity: 'word' });
+          const out = [];
+          for (const seg of segmenter.segment(cleaned)) {
+            if (seg.isWordLike) out.push(seg.segment);
+          }
+          return out;
+        }
+        return Array.from(cleaned.replace(/[。、．，！？!?\s「」『』（）()【】［］\[\]・…〜～—―:;,.]/g, ''));
+      }
+
+      function normalizeToken(tok, useHiragana) {
+        let s = toHalfWidth(String(tok || '')).toLowerCase();
+        if (useHiragana) s = kataToHira(s);
+        return s;
+      }
+
+      function toHalfWidth(str) {
+        return String(str || '').replace(/[！-～]/g, function (ch) {
+          return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+        }).replace(/　/g, ' ');
+      }
+
+      function kataToHira(str) {
+        return String(str || '').replace(/[\u30a1-\u30f6]/g, function (ch) {
+          return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+        });
+      }
+
+      function isKanjiChar(ch) {
+        return /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/.test(ch);
+      }
+
+      function hasKanji(str) {
+        return /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/.test(String(str || ''));
+      }
+
+      // ============================================================
+      // Googleドライブ / スプレッドシートへの送信（保存ステータスはボタン上）
+      // ============================================================
+      async function submitCurrentTask() {
+        const step = state.queue[state.currentIndex];
+        if (!state.recordedBlob || state.recordedBlob.size === 0) {
+          setSavingStatus('error', '録音データが見つかりません。もう一度録音してください。');
+          return;
+        }
+
+        state.isBusy = true;
+        state.phase = 'saving';
+        el.retryBtn.disabled = true;
+        el.submitNextBtn.disabled = true;
+        setSavingStatus('saving', '音声と結果をGoogleドライブへ保存しています… そのままお待ちください。');
+
+        try {
+          const base64DataUrl = await blobToDataUrl(state.recordedBlob);
+          const payload = {
+            action: 'submit',
+            studentId: state.studentId,
+            taskId: step.taskId,
+            taskTitle: step.title,
+            audioFileName: step.audioFile,
+            taskType: step.taskType,
+            taskOrder: step.order,
+            recognizedText: state.lastTranscript,
+            coverage: state.lastCoverageRatio,
+            mimeType: state.recordedMimeType,
+            audioBase64: base64DataUrl
+          };
+
+          const res = await fetch(GAS_WEB_APP_URL.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            redirect: 'follow'
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || '保存に失敗しました。');
+          }
+
+          state.submittedKeys.add(step.key);
+          state.sessionResults.push({
+            title: step.title,
+            label: step.displayLabel,
+            coverage: state.lastCoverageRatio,
+            skipped: !!data.skipped
+          });
+
+          setSavingStatus('saved', data.skipped ? 'すでに提出済みのためスキップして次へ進みます。' : '保存が完了しました！');
+
+          setTimeout(function () {
+            state.isBusy = false;
+            if (state.currentIndex + 1 < state.queue.length) {
+              state.currentIndex += 1;
+              renderCurrentStep();
+            } else {
+              showDoneScreen(false);
+            }
+          }, 550);
+        } catch (err) {
+          state.isBusy = false;
+          state.phase = 'review';
+          setSavingStatus('error', '保存に失敗しました（' + (err && err.message ? err.message : '通信エラー') + '）。録音は保持されています。「もう一度送信する」を押してください。');
+          el.submitNextBtn.disabled = false;
+          el.submitNextBtn.textContent = 'もう一度送信する';
+          if (step.allowRetry) el.retryBtn.disabled = false;
+        }
+      }
+
+      function setSavingStatus(mode, text) {
+        el.savingStatus.className = 'saving-status ' + mode;
+        el.savingStatus.textContent = text;
+      }
+
+      function blobToDataUrl(blob) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onloadend = function () { resolve(reader.result); };
+          reader.onerror = function () { reject(new Error('音声データの変換に失敗しました')); };
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      // ============================================================
+      // 完了画面
+      // ============================================================
+      function showDoneScreen(alreadyCompleted) {
+        stopAllMediaAndTimers();
+        releaseRecordedObjectUrl();
+        state.phase = 'done';
+        el.progressFill.style.width = '100%';
+
+        if (alreadyCompleted) {
+          el.doneTitle.textContent = 'すべての課題は提出済みです';
+          el.doneMessage.textContent = '学生コード「' + state.studentId + '」の課題はすべて提出完了しています。追加の録音はできません。';
+          el.doneSummaryWrap.classList.add('hidden');
+        } else {
+          el.doneTitle.textContent = 'すべての課題の提出が完了しました！';
+          el.doneMessage.textContent = '学生コード「' + state.studentId + '」の音声と結果は正常に記録されました。お疲れさまでした。';
+          el.doneSummaryBody.textContent = '';
+          if (state.sessionResults.length > 0) {
+            state.sessionResults.forEach(function (item) {
+              const tr = document.createElement('tr');
+              const tdTitle = document.createElement('td');
+              tdTitle.textContent = item.title;
+              const tdLabel = document.createElement('td');
+              tdLabel.textContent = item.label;
+              const tdCov = document.createElement('td');
+              tdCov.className = 'num';
+              tdCov.textContent = item.skipped ? '提出済' : (item.coverage * 100).toFixed(1) + '%';
+              tr.appendChild(tdTitle);
+              tr.appendChild(tdLabel);
+              tr.appendChild(tdCov);
+              el.doneSummaryBody.appendChild(tr);
+            });
+            el.doneSummaryWrap.classList.remove('hidden');
+          } else {
+            el.doneSummaryWrap.classList.add('hidden');
+          }
+        }
+
+        showScreen(el.screenDone);
+      }
+
+      // ============================================================
+      // クリーンアップ＆共通ヘルパー（GASと同一のキー生成規則）
+      // ============================================================
+      function stopModelAudio() {
+        if (state.activeSourceNode) {
+          try {
+            state.activeSourceNode.onended = null;
+            state.activeSourceNode.stop();
+            state.activeSourceNode.disconnect();
+          } catch (ignore) {}
+          state.activeSourceNode = null;
+        }
+        if (state.activeGainNode) {
+          try {
+            state.activeGainNode.disconnect();
+          } catch (ignore) {}
+          state.activeGainNode = null;
+        }
+        if (state.fallbackAudioEl) {
+          try {
+            state.fallbackAudioEl.onloadedmetadata = null;
+            state.fallbackAudioEl.onerror = null;
+            state.fallbackAudioEl.onended = null;
+            state.fallbackAudioEl.pause();
+            state.fallbackAudioEl.currentTime = 0;
+          } catch (ignore) {}
+          state.fallbackAudioEl = null;
+        }
+      }
+
+      function stopMicStream() {
+        if (state.mediaStream) {
+          state.mediaStream.getTracks().forEach(function (t) {
+            try { t.stop(); } catch (ignore) {}
+          });
+          state.mediaStream = null;
+        }
+      }
+
+      function stopAllMediaAndTimers() {
+        state.recordingSessionId += 1;
+        state.isRecordingActive = false;
+        state.manualStopRequested = true;
+        clearInterval(state.elapsedTimerId);
+        state.elapsedTimerId = null;
+        clearInterval(state.stopGuardTimerId);
+        state.stopGuardTimerId = null;
+        clearTimeout(state.autoStopTimerId);
+        state.autoStopTimerId = null;
+        clearTimeout(state.autoStopFailsafeTimerId);
+        state.autoStopFailsafeTimerId = null;
+        clearTimeout(state.keepAliveTimerId);
+        state.keepAliveTimerId = null;
+
+        if (state.recognition) {
+          try {
+            state.recognition.onend = null;
+            state.recognition.onresult = null;
+            state.recognition.stop();
+          } catch (ignore) {}
+          state.recognition = null;
+        }
+        if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+          try {
+            state.mediaRecorder.onstop = null;
+            state.mediaRecorder.stop();
+          } catch (ignore) {}
+        }
+        state.mediaRecorder = null;
+
+        stopModelAudio();
+        stopMicStream();
+      }
+
+      function releaseRecordedObjectUrl() {
+        if (state.recordedObjectUrl) {
+          try {
+            URL.revokeObjectURL(state.recordedObjectUrl);
+          } catch (ignore) {}
+          state.recordedObjectUrl = '';
+        }
+      }
+
+      function stripExtension(fileName) {
+        return String(fileName || '').trim().replace(/\.[^/.]+$/, '');
+      }
+
+      function sanitizePart(str) {
+        return toHalfWidth(String(str || '').trim())
+          .replace(/[\/\\:*?"<>|\s]+/g, '_')
+          .replace(/_+/g, '_')
+          .replace(/^_|_$/g, '');
+      }
+
+      function buildTaskKey(taskId, audioBase, taskType, taskOrder) {
+        return sanitizePart(taskId) + '|' + sanitizePart(audioBase) + '|' + String(taskType).toUpperCase() + '|' + parseInt(taskOrder, 10);
+      }
+
+      // 起動
+      init();
+    })();
+  </script>
+</body>
+</html>
